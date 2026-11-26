@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>C Programming (PCPS) — Mid-1 Question Bank Solutions</title>
+<style>
+:root {
+    --bg-page: #faf9f6;
+    --bg-card: #ffffff;
+    --ink: #18181b;
+    --muted: #52525b;
+    --accent: #e11d2a;
+    --accent-soft: #fff1f2;
+    --border: #e4e4e7;
+    --code-bg: #18181b;
+    --code-fg: #f4f4f5;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial Cover Hero */
+.hero {
+    background-color: var(--bg-card);
+    border-bottom: 2px solid var(--ink);
+    padding: 2rem 1.25rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.hero-kicker {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: -0.35rem;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 0.6rem 0;
+}
+
+.hero-sub {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1rem 0;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.pill {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.pill strong {
+    color: var(--accent);
+}
+
+/* Sticky Mobile Control Bar */
+.sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 249, 246, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.65rem 1rem;
+}
+
+.bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.search-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--ink);
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--accent);
+}
+
+.tab-row {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+
+.tab-row::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-btn {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+/* Main Container */
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 3rem;
+}
+
+/* Editorial Chapter / Unit Divider */
+.unit-banner {
+    margin: 2rem 0 1.25rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--bg-card);
+    border-left: 5px solid var(--accent);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.unit-kicker {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: -0.25rem;
+}
+
+.unit-num {
+    font-size: clamp(1.75rem, 5vw, 2.35rem);
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.unit-desc {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-top: 0.35rem;
+}
+
+/* Question Cards */
+.q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.q-badge {
+    flex: 0 0 auto;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    margin-top: 0.12rem;
+}
+
+.q-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+}
+
+.q-body p {
+    margin: 0.45rem 0 0.7rem;
+    font-size: 0.94rem;
+}
+
+.q-body ul, .q-body ol {
+    margin: 0.4rem 0 0.75rem 1.25rem;
+    padding: 0;
+    font-size: 0.93rem;
+}
+
+.q-body li {
+    margin-bottom: 0.35rem;
+}
+
+.section-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0.85rem 0 0.4rem;
+}
+
+.algo-box {
+    list-style: none;
+    margin: 0.35rem 0 0.75rem !important;
+    padding: 0.75rem 0.9rem !important;
+    background: var(--bg-page);
+    border-left: 3px solid var(--ink);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem !important;
+}
+
+.algo-box li {
+    margin-bottom: 0.3rem;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0.85rem 0 0.35rem;
+}
+
+.copy-btn {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.copy-btn:active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+pre.code-box {
+    margin: 0 0 0.75rem;
+    padding: 0.85rem;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+pre.io-box {
+    margin: 0.3rem 0 0.5rem;
+    padding: 0.75rem 0.85rem;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--ink);
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.82rem;
+    line-height: 1.42;
+    overflow-x: auto;
+}
+
+code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.86em;
+    background: #f4f4f5;
+    padding: 0.1rem 0.32rem;
+    border-radius: 3px;
+    color: #b91c1c;
+}
+
+.diagram-box {
+    border: 1.5px solid var(--ink);
+    background: var(--bg-page);
+    padding: 0.7rem;
+    text-align: center;
+    border-radius: 6px;
+    margin: 0.6rem 0 0.8rem;
+    font-size: 0.86rem;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0.6rem 0 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    min-width: 460px;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+
+th, td {
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    background: var(--ink);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+tr:nth-child(even) td {
+    background: var(--bg-page);
+}
+
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin: 0.5rem 0;
+}
+
+@media (min-width: 680px) {
+    .split-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+.svg-wrap {
+    text-align: center;
+    padding: 0.5rem;
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.flow-svg {
+    max-width: 100%;
+    height: auto;
+    max-height: 310px;
+}
+
+.footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media print {
+    .sticky-bar, .copy-btn { display: none !important; }
+    body { background: #ffffff; }
+    .q-card { break-inside: avoid; border: 1px solid #ccc; }
+    pre.code-box { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; white-space: pre-wrap; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-kicker">Complete Question Bank</div>
+        <h1 class="hero-title">C Programming</h1>
+        <p class="hero-sub">Mid-1 Exam Solutions &bull; Units I, II &amp; III</p>
+        <div class="hero-meta">
+            <span class="pill"><strong>53</strong> Total Questions</span>
+            <span class="pill"><strong>Unit I:</strong> 20 Qs</span>
+            <span class="pill"><strong>Unit II:</strong> 27 Qs</span>
+            <span class="pill"><strong>Unit III:</strong> 6 Qs</span>
+        </div>
+    </div>
+</header>
+
+<nav class="sticky-bar" aria-label="Filter and Search">
+    <div class="bar-inner">
+        <div class="search-row">
+            <input type="search" id="searchInput" class="search-input" placeholder="Search questions, keywords, programs (e.g. prime, matrix, switch)..." oninput="filterQuestions()">
+        </div>
+        <div class="tab-row">
+            <button class="tab-btn active" onclick="setUnitFilter('all', this)">All (53)</button>
+            <button class="tab-btn" onclick="setUnitFilter('1', this)">Unit I &bull; Basics (20)</button>
+            <button class="tab-btn" onclick="setUnitFilter('2', this)">Unit II &bull; Loops &amp; Arrays (27)</button>
+            <button class="tab-btn" onclick="setUnitFilter('3', this)">Unit III &bull; Strings (6)</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="unit-section" data-unit-section="1">
+        <div class="unit-banner">
+            <div class="unit-kicker">Chapter</div>
+            <div class="unit-num">Unit One</div>
+            <div class="unit-desc">Problem Solving Techniques &amp; Fundamentals of C</div>
+        </div>
+        <article class="q-card" id="u1-q1" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q01</span>
+        <h3 class="q-title">Explain various problem-solving techniques with suitable examples.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p><strong>Problem-solving</strong> is a systematic process of understanding a given problem, developing a logical solution, and implementing it using a programming language. The important problem-solving techniques are:</p>
+<ol>
+    <li><strong>Top-Down Approach (Stepwise Refinement):</strong> A complex problem is divided into smaller, manageable subproblems. Each subproblem is further divided into simpler tasks until it becomes easy to solve.<br>
+    <em>Example (Student Result Processing):</em> Divide into (1) Accept marks, (2) Calculate total, (3) Calculate average, (4) Display result.</li>
+    <li><strong>Bottom-Up Approach:</strong> Smaller individual modules are developed and tested first, then combined to build a complete program.<br>
+    <em>Example (Calculator):</em> Build separate modules for addition, subtraction, multiplication, and division, then integrate them into one calculator program.</li>
+    <li><strong>Algorithm:</strong> A finite, ordered sequence of unambiguous, well-defined steps used to solve a particular problem. It must satisfy five properties: Input, Output, Definiteness, Finiteness, and Effectiveness.<br>
+    <em>Example (Sum of two numbers):</em> Step 1: Start &rarr; Step 2: Read A, B &rarr; Step 3: SUM = A + B &rarr; Step 4: Print SUM &rarr; Step 5: Stop.</li>
+    <li><strong>Flowchart:</strong> A graphical/visual representation of an algorithm using standard geometric symbols (Oval = Start/Stop, Parallelogram = Input/Output, Rectangle = Process, Diamond = Decision, Arrows = Flow lines).</li>
+    <li><strong>Pseudocode:</strong> An informal, English-like representation of an algorithm using programming-like keywords, independent of any specific programming language syntax.<br>
+    <em>Example:</em> <code>BEGIN &rarr; READ A, B &rarr; SUM = A + B &rarr; PRINT SUM &rarr; END</code></li>
+    <li><strong>Divide and Conquer:</strong> Splitting a problem into independent subproblems of the same type, solving them recursively, and combining their results (e.g., Binary Search).</li>
+</ol>
+
+</div></article><article class="q-card" id="u1-q2" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q02</span>
+        <h3 class="q-title">Develop a C program to implement swapping of two numbers using 3rd variable.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare three integer variables a, b, and temp.</li>
+<li><strong>Step 3:</strong> Read two numbers a and b from the user.</li>
+<li><strong>Step 4:</strong> Display the values of a and b before swapping.</li>
+<li><strong>Step 5:</strong> Assign temp = a.</li>
+<li><strong>Step 6:</strong> Assign a = b.</li>
+<li><strong>Step 7:</strong> Assign b = temp.</li>
+<li><strong>Step 8:</strong> Display the values of a and b after swapping.</li>
+<li><strong>Step 9:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a, b, temp;
+    printf(&quot;Enter two numbers: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+
+    printf(&quot;Before swapping: a = %d, b = %d\n&quot;, a, b);
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf(&quot;After swapping: a = %d, b = %d\n&quot;, a, b);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter two numbers: 10 20
+
+Sample Output:
+Before swapping: a = 10, b = 20
+After swapping: a = 20, b = 10</pre>
+</div></article><article class="q-card" id="u1-q3" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q03</span>
+        <h3 class="q-title">Explain the structure of a C program with a suitable example.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>A standard C program is organized into six distinct sections:</p>
+<ol>
+    <li><strong>Documentation Section:</strong> Contains comments (<code>/* ... */</code> or <code>//</code>) describing the program name, author, date, and purpose. Ignored by the compiler.</li>
+    <li><strong>Link Section:</strong> Provides instructions to the compiler to link functions from the system library using <code>#include</code> directives (e.g., <code>#include &lt;stdio.h&gt;</code>).</li>
+    <li><strong>Definition Section:</strong> Defines all symbolic constants using the <code>#define</code> preprocessor directive (e.g., <code>#define PI 3.14</code>).</li>
+    <li><strong>Global Declaration Section:</strong> Declares global variables that are accessed by more than one function, along with user-defined function prototypes.</li>
+    <li><strong>main() Function Section:</strong> Every C program must have exactly one <code>main()</code> function where execution begins. It contains two parts:
+        <ul>
+            <li><em>Declaration Part:</em> Declares all local variables used in the executable part.</li>
+            <li><em>Executable Part:</em> Contains statements to perform operations and produce output.</li>
+        </ul>
+    </li>
+    <li><strong>Sub-program Section:</strong> Contains all user-defined functions that are called from the <code>main()</code> function.</li>
+</ol>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">/* Program to add two numbers */        // 1. Documentation Section
+#include &lt;stdio.h&gt;                       // 2. Link Section
+#define PI 3.14                          // 3. Definition Section
+
+int add(int, int);                       // 4. Global Declaration Section
+
+int main()                               // 5. main() Function Section
+{
+    int a = 5, b = 7, sum;               // Declaration part
+    sum = add(a, b);                     // Executable part
+    printf(&quot;Sum = %d\n&quot;, sum);
+    return 0;
+}
+
+int add(int x, int y)                    // 6. Sub-program Section
+{
+    return x + y;
+}</pre>
+        
+</div></article><article class="q-card" id="u1-q4" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q04</span>
+        <h3 class="q-title">Develop an algorithm to calculate sum and average of three numbers.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare variables a, b, c, sum, and avg.</li>
+<li><strong>Step 3:</strong> Read three numbers a, b, and c from the user.</li>
+<li><strong>Step 4:</strong> Calculate sum = a + b + c.</li>
+<li><strong>Step 5:</strong> Calculate avg = sum / 3.0.</li>
+<li><strong>Step 6:</strong> Display the values of sum and avg.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+</div></article><article class="q-card" id="u1-q5" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q05</span>
+        <h3 class="q-title">Explain different steps involved in the compilation and execution of a C program.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>Converting a human-readable C source file into an executable machine program involves six stages:</p>
+<div class="diagram-box">
+    <strong>Source Code (.c)</strong> &rarr; <strong>Preprocessor (.i)</strong> &rarr; <strong>Compiler (.s)</strong> &rarr; <strong>Assembler (.o)</strong> &rarr; <strong>Linker (.exe)</strong> &rarr; <strong>Loader &amp; Execution</strong>
+</div>
+<ol>
+    <li><strong>Editing (Creating Source Code):</strong> The programmer writes the C source code in a text editor/IDE and saves it with a <code>.c</code> extension (e.g., <code>program.c</code>).</li>
+    <li><strong>Preprocessing:</strong> The preprocessor processes lines starting with <code>#</code> (such as <code>#include</code> and <code>#define</code>), expands macros, includes header files, and removes comments to generate an expanded source file (<code>program.i</code>).</li>
+    <li><strong>Compilation:</strong> The compiler checks for syntax errors. If error-free, it translates the expanded C code into assembly-level instructions (<code>program.s</code>).</li>
+    <li><strong>Assembly:</strong> The assembler translates the assembly code into machine-readable binary object code (<code>program.o</code> or <code>program.obj</code>).</li>
+    <li><strong>Linking:</strong> The linker combines the object file with precompiled standard library routines (like <code>printf()</code> and <code>scanf()</code>) to produce a single executable file (<code>a.out</code> or <code>program.exe</code>).</li>
+    <li><strong>Loading and Execution:</strong> The operating system's loader loads the executable file from secondary storage into main memory (RAM), and the CPU executes the instructions sequentially.</li>
+</ol>
+
+</div></article><article class="q-card" id="u1-q6" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q06</span>
+        <h3 class="q-title">Draw a flowchart to calculate area and perimeter of circle.</h3>
+    </header>
+    <div class="q-body">
+    
+<p><strong>Symbols Used:</strong> Oval for Start/Stop, Parallelogram for Input/Output, Rectangle for Processing, and Arrows for Flow Direction.</p>
+<div class="section-label">Flowchart</div>
+<div class="svg-wrap">
+<svg viewBox="0 0 340 330" xmlns="http://www.w3.org/2000/svg" class="flow-svg">
+  <defs><marker id="arr6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#18181b"/></marker></defs>
+  <rect x="115" y="10" width="110" height="34" rx="17" fill="#18181b" stroke="#18181b" stroke-width="1.5"/>
+  <text x="170" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">START</text>
+  <line x1="170" y1="44" x2="170" y2="68" stroke="#18181b" stroke-width="1.5" marker-end="url(#arr6)"/>
+  <polygon points="95,70 255,70 235,108 75,108" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.5"/>
+  <text x="165" y="93" text-anchor="middle" font-size="11.5" fill="#18181b">Read radius r</text>
+  <line x1="170" y1="108" x2="170" y2="132" stroke="#18181b" stroke-width="1.5" marker-end="url(#arr6)"/>
+  <rect x="75" y="134" width="190" height="36" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <text x="170" y="156" text-anchor="middle" font-size="11.5" fill="#18181b">area = 3.14159 * r * r</text>
+  <line x1="170" y1="170" x2="170" y2="194" stroke="#18181b" stroke-width="1.5" marker-end="url(#arr6)"/>
+  <rect x="65" y="196" width="210" height="36" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <text x="170" y="218" text-anchor="middle" font-size="11.5" fill="#18181b">perimeter = 2 * 3.14159 * r</text>
+  <line x1="170" y1="232" x2="170" y2="256" stroke="#18181b" stroke-width="1.5" marker-end="url(#arr6)"/>
+  <polygon points="85,258 265,258 245,292 65,292" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.5"/>
+  <text x="165" y="279" text-anchor="middle" font-size="11.5" fill="#18181b">Print area, perimeter</text>
+  <line x1="170" y1="292" x2="170" y2="306" stroke="#18181b" stroke-width="1.5"/>
+  <rect x="115" y="302" width="110" height="26" rx="13" fill="#e11d2a" stroke="#e11d2a" stroke-width="1.5"/>
+  <text x="170" y="319" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">STOP</text>
+</svg>
+</div>
+</div></article><article class="q-card" id="u1-q7" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q07</span>
+        <h3 class="q-title">Discuss various data types available in C.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>A <strong>data type</strong> specifies the type of data that a variable can store and how much memory is allocated to it. C data types are classified into four categories:</p>
+<p><strong>1. Primary (Basic) Data Types:</strong></p>
+<div class="table-wrap">
+<table>
+    <tr><th>Data Type</th><th>Description</th><th>Typical Size</th><th>Format Specifier</th><th>Range</th></tr>
+    <tr><td><code>char</code></td><td>Stores a single character</td><td>1 Byte</td><td><code>%c</code></td><td>-128 to 127</td></tr>
+    <tr><td><code>int</code></td><td>Stores whole numbers (integers)</td><td>4 Bytes</td><td><code>%d</code></td><td>-2,147,483,648 to 2,147,483,647</td></tr>
+    <tr><td><code>float</code></td><td>Single-precision floating-point number</td><td>4 Bytes</td><td><code>%f</code></td><td>3.4E-38 to 3.4E+38 (6 decimal digits)</td></tr>
+    <tr><td><code>double</code></td><td>Double-precision floating-point number</td><td>8 Bytes</td><td><code>%lf</code></td><td>1.7E-308 to 1.7E+308 (15 decimal digits)</td></tr>
+    <tr><td><code>void</code></td><td>Represents absence of value / no return type</td><td>0 Bytes</td><td>&mdash;</td><td>Valueless</td></tr>
+</table>
+</div>
+<p><strong>2. Type Modifiers:</strong> Keywords used with basic types to alter size or sign range: <code>short</code>, <code>long</code>, <code>signed</code>, and <code>unsigned</code> (e.g., <code>unsigned int</code>, <code>long double</code>).</p>
+<p><strong>3. Derived Data Types:</strong> Constructed from primary data types — <strong>Arrays</strong>, <strong>Pointers</strong>, and <strong>Functions</strong>.</p>
+<p><strong>4. User-Defined Data Types:</strong> Defined by the programmer — <strong>Structures</strong> (<code>struct</code>), <strong>Unions</strong> (<code>union</code>), <strong>Enumerations</strong> (<code>enum</code>), and <code>typedef</code>.</p>
+
+</div></article><article class="q-card" id="u1-q8" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q08</span>
+        <h3 class="q-title">Develop a C program to find square and square root of a given number.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Include header files stdio.h and math.h.</li>
+<li><strong>Step 3:</strong> Declare float variables n, sq, and root.</li>
+<li><strong>Step 4:</strong> Read a number n from the user.</li>
+<li><strong>Step 5:</strong> Calculate square using sq = n * n.</li>
+<li><strong>Step 6:</strong> Calculate square root using root = sqrt(n).</li>
+<li><strong>Step 7:</strong> Display sq and root.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main()
+{
+    float n, sq, root;
+    printf(&quot;Enter a number: &quot;);
+    scanf(&quot;%f&quot;, &amp;n);
+
+    sq = n * n;
+    root = sqrt(n);
+
+    printf(&quot;Square = %.2f\n&quot;, sq);
+    printf(&quot;Square root = %.2f\n&quot;, root);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a number: 16
+
+Sample Output:
+Square = 256.00
+Square root = 4.00</pre>
+</div></article><article class="q-card" id="u1-q9" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q09</span>
+        <h3 class="q-title">Differentiate variables and constants in C with examples.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<div class="table-wrap">
+<table>
+    <tr><th>Feature</th><th>Variable</th><th>Constant</th></tr>
+    <tr><td><strong>Definition</strong></td><td>A named memory location whose value can change during program execution.</td><td>A fixed value that cannot be altered during program execution.</td></tr>
+    <tr><td><strong>Declaration Syntax</strong></td><td><code>data_type variable_name = value;</code></td><td><code>const data_type name = value;</code> or <code>#define NAME value</code></td></tr>
+    <tr><td><strong>Modification</strong></td><td>Can be reassigned multiple times (e.g., <code>age = 21;</code>).</td><td>Attempting to reassign causes a compile-time error.</td></tr>
+    <tr><td><strong>Memory</strong></td><td>Always occupies memory in RAM.</td><td><code>const</code> occupies memory; <code>#define</code> is replaced by the preprocessor.</td></tr>
+    <tr><td><strong>Examples</strong></td><td><code>int age = 20;</code>, <code>float marks = 85.5;</code></td><td><code>const float PI = 3.14;</code>, <code>#define MAX 100</code>, literals <code>10</code>, <code>'A'</code></td></tr>
+</table>
+</div>
+
+</div></article><article class="q-card" id="u1-q10" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q10</span>
+        <h3 class="q-title">Develop an algorithm to calculate simple interest.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare variables P, T, R, and SI.</li>
+<li><strong>Step 3:</strong> Read Principal amount P, Time period T (in years), and Rate of interest R (% per annum).</li>
+<li><strong>Step 4:</strong> Calculate Simple Interest using formula: SI = (P * T * R) / 100.0.</li>
+<li><strong>Step 5:</strong> Display the value of SI.</li>
+<li><strong>Step 6:</strong> Stop.</li>
+</ol>
+</div></article><article class="q-card" id="u1-q11" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q11</span>
+        <h3 class="q-title">Discuss the rules for identifiers in C with suitable examples.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>An <strong>identifier</strong> is a user-defined name given to program elements such as variables, functions, arrays, and structures.</p>
+<p><strong>Rules for Naming Identifiers:</strong></p>
+<ol>
+    <li><strong>Allowed Characters:</strong> Can contain only uppercase letters (<code>A-Z</code>), lowercase letters (<code>a-z</code>), digits (<code>0-9</code>), and the underscore (<code>_</code>).</li>
+    <li><strong>First Character Rule:</strong> Must begin with a letter or an underscore (<code>_</code>). It cannot start with a digit.</li>
+    <li><strong>No Spaces or Special Symbols:</strong> Whitespace and special characters (like <code>@</code>, <code>#</code>, <code>$</code>, <code>%</code>, <code>-</code>) are strictly prohibited.</li>
+    <li><strong>No Keywords:</strong> Reserved C keywords (such as <code>int</code>, <code>for</code>, <code>while</code>, <code>return</code>) cannot be used as identifiers.</li>
+    <li><strong>Case Sensitivity:</strong> C is case-sensitive; <code>total</code>, <code>Total</code>, and <code>TOTAL</code> are treated as three distinct identifiers.</li>
+    <li><strong>Length Significance:</strong> According to ANSI C standards, at least the first 31 characters are significant.</li>
+</ol>
+<p><strong>Examples:</strong><br>
+<strong>Valid Identifiers:</strong> <code>sum</code>, <code>student_marks</code>, <code>_count</code>, <code>num1</code>, <code>totalAmount</code><br>
+<strong>Invalid Identifiers:</strong> <code>1num</code> (starts with digit), <code>my var</code> (contains space), <code>int</code> (keyword), <code>price$</code> (special symbol), <code>a-b</code> (hyphen not allowed)</p>
+
+</div></article><article class="q-card" id="u1-q12" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q12</span>
+        <h3 class="q-title">Develop a C program to calculate perimeter of circle.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Define symbolic constant PI = 3.14159.</li>
+<li><strong>Step 3:</strong> Declare float variables r and perimeter.</li>
+<li><strong>Step 4:</strong> Read the radius r from the user.</li>
+<li><strong>Step 5:</strong> Calculate perimeter = 2 * PI * r.</li>
+<li><strong>Step 6:</strong> Display the perimeter of the circle.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+#define PI 3.14159
+int main()
+{
+    float r, perimeter;
+    printf(&quot;Enter radius of circle: &quot;);
+    scanf(&quot;%f&quot;, &amp;r);
+
+    perimeter = 2 * PI * r;
+
+    printf(&quot;Perimeter of circle = %.2f\n&quot;, perimeter);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter radius of circle: 7
+
+Sample Output:
+Perimeter of circle = 43.98</pre>
+</div></article><article class="q-card" id="u1-q13" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q13</span>
+        <h3 class="q-title">Explain about input and output statements in C with an example.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>C provides standard library functions (defined in <code>&lt;stdio.h&gt;</code>) for Input and Output operations, categorized into <strong>Formatted I/O</strong> and <strong>Unformatted I/O</strong>:</p>
+<p><strong>1. Formatted I/O Functions:</strong> Allow data to be read or displayed in a specific format using format specifiers (<code>%d</code>, <code>%f</code>, <code>%c</code>, <code>%s</code>, <code>%lf</code>).</p>
+<ul>
+    <li><code>printf("format string", arg1, arg2, ...);</code> &mdash; Prints formatted output to the console.</li>
+    <li><code>scanf("format string", &amp;var1, &amp;var2, ...);</code> &mdash; Reads formatted input from the keyboard. The address-of operator (<code>&amp;</code>) provides the memory location of the variable.</li>
+</ul>
+<p><strong>2. Unformatted I/O Functions:</strong> Work primarily with characters and strings without format specifiers.</p>
+<ul>
+    <li><code>getchar()</code> / <code>putchar()</code> &mdash; Reads / writes a single character.</li>
+    <li><code>gets()</code> / <code>puts()</code> &mdash; Reads / writes a string (<code>fgets()</code> is preferred in modern C for safety).</li>
+</ul>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int age;
+    float marks;
+    char grade;
+
+    printf(&quot;Enter age, marks and grade: &quot;);
+    scanf(&quot;%d %f %c&quot;, &amp;age, &amp;marks, &amp;grade);
+
+    printf(&quot;Age = %d, Marks = %.1f, Grade = %c\n&quot;, age, marks, grade);
+    return 0;
+}</pre>
+        
+<div class="section-label">Sample Output</div>
+<pre class="io-box">Sample Input:
+Enter age, marks and grade: 18 92.5 A
+
+Sample Output:
+Age = 18, Marks = 92.5, Grade = A</pre>
+</div></article><article class="q-card" id="u1-q14" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q14</span>
+        <h3 class="q-title">Develop a C program to find area of triangle using Heron&#x27;s formula.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Include stdio.h and math.h header files.</li>
+<li><strong>Step 3:</strong> Declare float variables a, b, c, s, and area.</li>
+<li><strong>Step 4:</strong> Read the three sides of the triangle a, b, and c.</li>
+<li><strong>Step 5:</strong> Calculate semi-perimeter s = (a + b + c) / 2.0.</li>
+<li><strong>Step 6:</strong> Calculate area = sqrt(s * (s - a) * (s - b) * (s - c)).</li>
+<li><strong>Step 7:</strong> Display the calculated area.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main()
+{
+    float a, b, c, s, area;
+    printf(&quot;Enter three sides of triangle: &quot;);
+    scanf(&quot;%f %f %f&quot;, &amp;a, &amp;b, &amp;c);
+
+    s = (a + b + c) / 2.0;
+    area = sqrt(s * (s - a) * (s - b) * (s - c));
+
+    printf(&quot;Area of triangle = %.2f\n&quot;, area);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter three sides of triangle: 3 4 5
+
+Sample Output:
+Area of triangle = 6.00</pre>
+</div></article><article class="q-card" id="u1-q15" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q15</span>
+        <h3 class="q-title">Explain arithmetic and logical operators with suitable examples.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p><strong>1. Arithmetic Operators:</strong> Used to perform mathematical calculations on numeric operands.</p>
+<div class="table-wrap">
+<table>
+    <tr><th>Operator</th><th>Meaning</th><th>Example (a = 10, b = 3)</th><th>Result</th></tr>
+    <tr><td><code>+</code></td><td>Addition</td><td><code>a + b</code></td><td><code>13</code></td></tr>
+    <tr><td><code>-</code></td><td>Subtraction</td><td><code>a - b</code></td><td><code>7</code></td></tr>
+    <tr><td><code>*</code></td><td>Multiplication</td><td><code>a * b</code></td><td><code>30</code></td></tr>
+    <tr><td><code>/</code></td><td>Division (quotient)</td><td><code>a / b</code></td><td><code>3</code></td></tr>
+    <tr><td><code>%</code></td><td>Modulus (remainder, integers only)</td><td><code>a % b</code></td><td><code>1</code></td></tr>
+</table>
+</div>
+<p><strong>2. Logical Operators:</strong> Used to combine or negate relational conditions. They return <code>1</code> (True) or <code>0</code> (False).</p>
+<div class="table-wrap">
+<table>
+    <tr><th>Operator</th><th>Name</th><th>Description</th><th>Example (a = 10, b = 3)</th><th>Result</th></tr>
+    <tr><td><code>&amp;&amp;</code></td><td>Logical AND</td><td>True only if both conditions are true</td><td><code>(a &gt; 5) &amp;&amp; (b &gt; 5)</code></td><td><code>0</code> (False)</td></tr>
+    <tr><td><code>||</code></td><td>Logical OR</td><td>True if at least one condition is true</td><td><code>(a &gt; 5) || (b &gt; 5)</code></td><td><code>1</code> (True)</td></tr>
+    <tr><td><code>!</code></td><td>Logical NOT</td><td>Reverses the truth state of the condition</td><td><code>!(a &gt; 5)</code></td><td><code>0</code> (False)</td></tr>
+</table>
+</div>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a = 10, b = 3;
+    printf(&quot;Arithmetic: %d, %d, %d, %d, %d\n&quot;, a+b, a-b, a*b, a/b, a%b);
+    printf(&quot;Logical AND: %d\n&quot;, (a &gt; 5) &amp;&amp; (b &gt; 5));
+    printf(&quot;Logical OR : %d\n&quot;, (a &gt; 5) || (b &gt; 5));
+    printf(&quot;Logical NOT: %d\n&quot;, !(a &gt; 5));
+    return 0;
+}</pre>
+        
+</div></article><article class="q-card" id="u1-q16" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q16</span>
+        <h3 class="q-title">Develop an algorithm to convert temperature from Celsius to Fahrenheit and vice-versa.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variable choice and float variables C and F.</li>
+<li><strong>Step 3:</strong> Display menu: 1. Celsius to Fahrenheit, 2. Fahrenheit to Celsius.</li>
+<li><strong>Step 4:</strong> Read choice from the user.</li>
+<li><strong>Step 5:</strong> If choice == 1, then read Celsius temperature C, compute F = (C * 9.0 / 5.0) + 32, and print F.</li>
+<li><strong>Step 6:</strong> Else if choice == 2, then read Fahrenheit temperature F, compute C = (F - 32) * 5.0 / 9.0, and print C.</li>
+<li><strong>Step 7:</strong> Else print &quot;Invalid choice&quot;.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+</div></article><article class="q-card" id="u1-q17" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q17</span>
+        <h3 class="q-title">Explain relational and bitwise operators with suitable examples.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p><strong>1. Relational Operators:</strong> Compare two values and return <code>1</code> (True) or <code>0</code> (False).</p>
+<div class="table-wrap">
+<table>
+    <tr><th>Operator</th><th>Meaning</th><th>Example (a = 5, b = 3)</th><th>Result</th></tr>
+    <tr><td><code>&lt;</code></td><td>Less than</td><td><code>a &lt; b</code></td><td><code>0</code></td></tr>
+    <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>a &gt; b</code></td><td><code>1</code></td></tr>
+    <tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>a &lt;= b</code></td><td><code>0</code></td></tr>
+    <tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>a &gt;= b</code></td><td><code>1</code></td></tr>
+    <tr><td><code>==</code></td><td>Equal to</td><td><code>a == b</code></td><td><code>0</code></td></tr>
+    <tr><td><code>!=</code></td><td>Not equal to</td><td><code>a != b</code></td><td><code>1</code></td></tr>
+</table>
+</div>
+<p><strong>2. Bitwise Operators:</strong> Perform operations directly on individual bits of integer operands (let <code>a = 5</code> [<code>0101</code>], <code>b = 3</code> [<code>0011</code>]).</p>
+<div class="table-wrap">
+<table>
+    <tr><th>Operator</th><th>Name</th><th>Operation</th><th>Result</th></tr>
+    <tr><td><code>&amp;</code></td><td>Bitwise AND</td><td><code>0101 &amp; 0011 = 0001</code></td><td><code>1</code></td></tr>
+    <tr><td><code>|</code></td><td>Bitwise OR</td><td><code>0101 | 0011 = 0111</code></td><td><code>7</code></td></tr>
+    <tr><td><code>^</code></td><td>Bitwise XOR</td><td><code>0101 ^ 0011 = 0110</code></td><td><code>6</code></td></tr>
+    <tr><td><code>~</code></td><td>Bitwise NOT (1's complement)</td><td><code>~0101</code></td><td><code>-6</code></td></tr>
+    <tr><td><code>&lt;&lt;</code></td><td>Left Shift</td><td><code>0101 &lt;&lt; 1 = 1010</code></td><td><code>10</code></td></tr>
+    <tr><td><code>&gt;&gt;</code></td><td>Right Shift</td><td><code>0101 &gt;&gt; 1 = 0010</code></td><td><code>2</code></td></tr>
+</table>
+</div>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a = 5, b = 3;
+    printf(&quot;Relational (a &gt; b): %d, (a == b): %d\n&quot;, a &gt; b, a == b);
+    printf(&quot;Bitwise AND: %d, OR: %d, XOR: %d\n&quot;, a &amp; b, a | b, a ^ b);
+    printf(&quot;Left Shift: %d, Right Shift: %d\n&quot;, a &lt;&lt; 1, a &gt;&gt; 1);
+    return 0;
+}</pre>
+        
+</div></article><article class="q-card" id="u1-q18" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q18</span>
+        <h3 class="q-title">Write a C program to find the size of the data types.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Use the sizeof() operator for basic data types: char, short, int, long, float, and double.</li>
+<li><strong>Step 3:</strong> Print the byte size of each data type using printf() with %zu format specifier.</li>
+<li><strong>Step 4:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    printf(&quot;Size of char   : %zu byte\n&quot;, sizeof(char));
+    printf(&quot;Size of short  : %zu bytes\n&quot;, sizeof(short));
+    printf(&quot;Size of int    : %zu bytes\n&quot;, sizeof(int));
+    printf(&quot;Size of long   : %zu bytes\n&quot;, sizeof(long));
+    printf(&quot;Size of float  : %zu bytes\n&quot;, sizeof(float));
+    printf(&quot;Size of double : %zu bytes\n&quot;, sizeof(double));
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Output (64-bit Compiler):
+Size of char   : 1 byte
+Size of short  : 2 bytes
+Size of int    : 4 bytes
+Size of long   : 8 bytes
+Size of float  : 4 bytes
+Size of double : 8 bytes</pre>
+</div></article><article class="q-card" id="u1-q19" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q19</span>
+        <h3 class="q-title">Develop a C program to find largest of three numbers using ternary operator.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables a, b, c, and largest.</li>
+<li><strong>Step 3:</strong> Read three integers a, b, and c from the user.</li>
+<li><strong>Step 4:</strong> Evaluate largest = (a &gt; b) ? ((a &gt; c) ? a : c) : ((b &gt; c) ? b : c).</li>
+<li><strong>Step 5:</strong> Display the largest number.</li>
+<li><strong>Step 6:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a, b, c, largest;
+    printf(&quot;Enter three numbers: &quot;);
+    scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c);
+
+    largest = (a &gt; b) ? ((a &gt; c) ? a : c) : ((b &gt; c) ? b : c);
+
+    printf(&quot;Largest = %d\n&quot;, largest);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter three numbers: 15 42 28
+
+Sample Output:
+Largest = 42</pre>
+</div></article><article class="q-card" id="u1-q20" data-unit="1">
+
+    <header class="q-header">
+        <span class="q-badge">Q20</span>
+        <h3 class="q-title">Explain about implicit type casting and explicit type casting in C with an example.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p><strong>Type Casting</strong> is the process of converting a variable or expression from one data type into another.</p>
+<ol>
+    <li><strong>Implicit Type Casting (Automatic Type Conversion):</strong> Performed automatically by the compiler when operands of different data types are mixed in an expression. To prevent data loss, the compiler promotes the smaller data type to the larger data type following the hierarchy:<br>
+    <code>char &rarr; short &rarr; int &rarr; unsigned int &rarr; long &rarr; float &rarr; double &rarr; long double</code></li>
+    <li><strong>Explicit Type Casting (Manual Type Conversion):</strong> Forced manually by the programmer using the cast operator <code>(target_type)</code> before an expression.<br>
+    <strong>Syntax:</strong> <code>(data_type) expression;</code></li>
+</ol>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a = 7, b = 2;
+    float x;
+
+    // Implicit type casting: &#x27;a&#x27; is automatically promoted to float (7.0)
+    x = a + 2.5;
+    printf(&quot;Implicit result = %.1f\n&quot;, x);
+
+    // Without explicit cast (integer division truncates decimal)
+    printf(&quot;Integer division = %d\n&quot;, a / b);
+
+    // Explicit type casting: &#x27;a&#x27; is manually cast to float
+    printf(&quot;Explicit cast division = %.2f\n&quot;, (float)a / b);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">Sample Output</div>
+<pre class="io-box">Sample Output:
+Implicit result = 9.5
+Integer division = 3
+Explicit cast division = 3.50</pre>
+</div></article>
+    </section>
+
+    <section class="unit-section" data-unit-section="2">
+        <div class="unit-banner">
+            <div class="unit-kicker">Chapter</div>
+            <div class="unit-num">Unit Two</div>
+            <div class="unit-desc">Control Structures, Loops &amp; Arrays</div>
+        </div>
+        <article class="q-card" id="u2-q1" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q01</span>
+        <h3 class="q-title">Differentiate between while loop and do-while loop.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<div class="table-wrap">
+<table>
+    <tr><th>Feature</th><th>while Loop</th><th>do-while Loop</th></tr>
+    <tr><td><strong>Control Type</strong></td><td>Entry-controlled loop (pre-test).</td><td>Exit-controlled loop (post-test).</td></tr>
+    <tr><td><strong>Condition Check</strong></td><td>Condition is checked <strong>before</strong> executing the loop body.</td><td>Condition is checked <strong>after</strong> executing the loop body.</td></tr>
+    <tr><td><strong>Minimum Execution</strong></td><td>Executes <strong>0 times</strong> if the condition is initially false.</td><td>Executes <strong>at least once</strong> even if the condition is false.</td></tr>
+    <tr><td><strong>Semicolon</strong></td><td>No semicolon after <code>while(condition)</code>.</td><td>Semicolon is mandatory after <code>while(condition);</code>.</td></tr>
+    <tr><td><strong>Syntax</strong></td><td><code>while (condition)<br>{<br>&nbsp;&nbsp;// statements<br>}</code></td><td><code>do<br>{<br>&nbsp;&nbsp;// statements<br>} while (condition);</code></td></tr>
+    <tr><td><strong>Use Case</strong></td><td>Used when repetitions are unknown and zero executions are acceptable.</td><td>Used for menu-driven programs or input validation.</td></tr>
+</table>
+</div>
+
+</div></article><article class="q-card" id="u2-q2" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q02</span>
+        <h3 class="q-title">Develop a C program to Check Vowel or Consonant.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare a character variable ch.</li>
+<li><strong>Step 3:</strong> Read a character ch from the user.</li>
+<li><strong>Step 4:</strong> Check if ch is any of &#x27;a&#x27;, &#x27;e&#x27;, &#x27;i&#x27;, &#x27;o&#x27;, &#x27;u&#x27;, &#x27;A&#x27;, &#x27;E&#x27;, &#x27;I&#x27;, &#x27;O&#x27;, &#x27;U&#x27;. If true, print &quot;Vowel&quot;.</li>
+<li><strong>Step 5:</strong> Else check if ch is an alphabet between &#x27;A&#x27;-&#x27;Z&#x27; or &#x27;a&#x27;-&#x27;z&#x27;. If true, print &quot;Consonant&quot;.</li>
+<li><strong>Step 6:</strong> Else print &quot;Not a Valid Alphabet&quot;.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    char ch;
+    printf(&quot;Enter a character: &quot;);
+    scanf(&quot;%c&quot;, &amp;ch);
+
+    if (ch == &#x27;a&#x27; || ch == &#x27;e&#x27; || ch == &#x27;i&#x27; || ch == &#x27;o&#x27; || ch == &#x27;u&#x27; ||
+        ch == &#x27;A&#x27; || ch == &#x27;E&#x27; || ch == &#x27;I&#x27; || ch == &#x27;O&#x27; || ch == &#x27;U&#x27;)
+    {
+        printf(&quot;%c is a Vowel\n&quot;, ch);
+    }
+    else if ((ch &gt;= &#x27;A&#x27; &amp;&amp; ch &lt;= &#x27;Z&#x27;) || (ch &gt;= &#x27;a&#x27; &amp;&amp; ch &lt;= &#x27;z&#x27;))
+    {
+        printf(&quot;%c is a Consonant\n&quot;, ch);
+    }
+    else
+    {
+        printf(&quot;Not a Valid Alphabet\n&quot;);
+    }
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a character: E
+
+Sample Output:
+E is a Vowel</pre>
+</div></article><article class="q-card" id="u2-q3" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q03</span>
+        <h3 class="q-title">Discuss the Syntax and flow chart for if-else.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>The <strong>if-else statement</strong> is a two-way selection control structure that chooses between two alternative paths based on a condition. If the condition evaluates to <strong>True (non-zero)</strong>, the <code>if</code> block executes; if it evaluates to <strong>False (0)</strong>, the <code>else</code> block executes.</p>
+<div class="split-grid">
+    <div>
+        <p><strong>Syntax:</strong></p>
+        <pre class="code-box">if (condition)
+{
+    // Statements executed if True
+}
+else
+{
+    // Statements executed if False
+}
+// Statement below if-else</pre>
+    </div>
+    <div>
+        <p><strong>Flowchart:</strong></p>
+        <svg viewBox="0 0 260 230" xmlns="http://www.w3.org/2000/svg" class="flow-svg">
+          <defs><marker id="arr_ie" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#18181b"/></marker></defs>
+          <rect x="90" y="6" width="80" height="24" rx="12" fill="#18181b" stroke="#18181b" stroke-width="1.3"/>
+          <text x="130" y="22" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">START</text>
+          <line x1="130" y1="30" x2="130" y2="46" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_ie)"/>
+          <polygon points="130,48 185,78 130,108 75,78" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.3"/>
+          <text x="130" y="81" text-anchor="middle" font-size="10.5">Condition?</text>
+          <line x1="185" y1="78" x2="215" y2="78" stroke="#18181b" stroke-width="1.3"/>
+          <line x1="215" y1="78" x2="215" y2="112" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_ie)"/>
+          <text x="198" y="72" font-size="9.5" font-weight="bold" fill="#15803d">True</text>
+          <rect x="175" y="114" width="80" height="28" fill="#ffffff" stroke="#18181b" stroke-width="1.3"/>
+          <text x="215" y="131" text-anchor="middle" font-size="10">if block</text>
+          <line x1="75" y1="78" x2="45" y2="78" stroke="#18181b" stroke-width="1.3"/>
+          <line x1="45" y1="78" x2="45" y2="112" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_ie)"/>
+          <text x="52" y="72" font-size="9.5" font-weight="bold" fill="#e11d2a">False</text>
+          <rect x="5" y="114" width="80" height="28" fill="#ffffff" stroke="#18181b" stroke-width="1.3"/>
+          <text x="45" y="131" text-anchor="middle" font-size="10">else block</text>
+          <line x1="45" y1="142" x2="45" y2="162" stroke="#18181b" stroke-width="1.3"/>
+          <line x1="215" y1="142" x2="215" y2="162" stroke="#18181b" stroke-width="1.3"/>
+          <line x1="45" y1="162" x2="215" y2="162" stroke="#18181b" stroke-width="1.3"/>
+          <line x1="130" y1="162" x2="130" y2="176" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_ie)"/>
+          <rect x="65" y="178" width="130" height="24" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/>
+          <text x="130" y="193" text-anchor="middle" font-size="10">Statement below if</text>
+          <line x1="130" y1="202" x2="130" y2="212" stroke="#18181b" stroke-width="1.3"/>
+          <rect x="95" y="210" width="70" height="18" rx="9" fill="#e11d2a" stroke="#e11d2a" stroke-width="1.3"/>
+          <text x="130" y="222" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">STOP</text>
+        </svg>
+    </div>
+</div>
+
+</div></article><article class="q-card" id="u2-q4" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q04</span>
+        <h3 class="q-title">Develop a C program to generate sum of even numbers from 1 to N.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, i, and initialize sum = 0.</li>
+<li><strong>Step 3:</strong> Read the upper limit n from the user.</li>
+<li><strong>Step 4:</strong> Repeat for i = 2 to n in steps of 2 (i = i + 2):</li>
+<li><strong>Step 5:</strong> Add i to sum (sum = sum + i).</li>
+<li><strong>Step 6:</strong> Display the value of sum.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, sum = 0;
+    printf(&quot;Enter N value: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    for (i = 2; i &lt;= n; i += 2)
+    {
+        sum = sum + i;
+    }
+
+    printf(&quot;Sum of even numbers from 1 to %d = %d\n&quot;, n, sum);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter N value: 10
+
+Sample Output:
+Sum of even numbers from 1 to 10 = 30</pre>
+</div></article><article class="q-card" id="u2-q5" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q05</span>
+        <h3 class="q-title">Discuss the syntax for declaration, initialization and accessing of 1D array elements with an example.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>A <strong>One-Dimensional (1D) Array</strong> is a linear collection of elements of the same data type stored in contiguous memory locations and accessed using a single index.</p>
+<p><strong>1. Declaration of 1D Array:</strong> Specifies the data type, array name, and size.<br>
+<strong>Syntax:</strong> <code>data_type array_name[size];</code> &nbsp;|&nbsp; <strong>Example:</strong> <code>int marks[5];</code></p>
+<p><strong>2. Initialization of 1D Array:</strong></p>
+<ul>
+    <li><strong>Compile-Time Initialization:</strong> Values are assigned directly during declaration.<br>
+    <strong>Syntax:</strong> <code>data_type array_name[size] = {val1, val2, ...};</code> &nbsp;|&nbsp; <strong>Example:</strong> <code>int marks[5] = {10, 20, 30, 40, 50};</code></li>
+    <li><strong>Run-Time Initialization:</strong> Values are read from the user during execution using a loop.<br>
+    <strong>Syntax:</strong> <code>for(i = 0; i &lt; size; i++) scanf("%d", &amp;array_name[i]);</code></li>
+</ul>
+<p><strong>3. Accessing 1D Array Elements:</strong> Accessed using the subscript/index starting from <code>0</code> up to <code>size - 1</code>.<br>
+<strong>Syntax:</strong> <code>array_name[index];</code> &nbsp;|&nbsp; <strong>Example:</strong> <code>marks[0]</code> gives <code>10</code>, <code>marks[2]</code> gives <code>30</code>.</p>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int marks[5] = {10, 20, 30, 40, 50}; // Compile-time initialization
+    int i;
+
+    printf(&quot;First element: %d\n&quot;, marks[0]);
+    printf(&quot;All array elements: &quot;);
+    for (i = 0; i &lt; 5; i++)
+    {
+        printf(&quot;%d &quot;, marks[i]);
+    }
+    return 0;
+}</pre>
+        
+</div></article><article class="q-card" id="u2-q6" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q06</span>
+        <h3 class="q-title">Develop a C program for calculating the factorial of a given number.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, i, and initialize fact = 1.</li>
+<li><strong>Step 3:</strong> Read a positive integer n from the user.</li>
+<li><strong>Step 4:</strong> Repeat for i = 1 to n:</li>
+<li><strong>Step 5:</strong> Multiply fact by i (fact = fact * i).</li>
+<li><strong>Step 6:</strong> Display the calculated factorial fact.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, fact = 1;
+    printf(&quot;Enter a number: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    for (i = 1; i &lt;= n; i++)
+    {
+        fact = fact * i;
+    }
+
+    printf(&quot;Factorial of %d = %d\n&quot;, n, fact);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a number: 5
+
+Sample Output:
+Factorial of 5 = 120</pre>
+</div></article><article class="q-card" id="u2-q7" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q07</span>
+        <h3 class="q-title">Develop a C Program to print Grade of Student using else-if ladder.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables for 5 subject marks, total, float percentage, and char grade.</li>
+<li><strong>Step 3:</strong> Read marks of 5 subjects from the user.</li>
+<li><strong>Step 4:</strong> Compute total = s1 + s2 + s3 + s4 + s5 and percentage = (total / 500.0) * 100.</li>
+<li><strong>Step 5:</strong> Use else-if ladder to assign grade: &gt;=90 &#x27;O&#x27;, &gt;=80 &#x27;A&#x27;, &gt;=70 &#x27;B&#x27;, &gt;=60 &#x27;C&#x27;, &gt;=50 &#x27;D&#x27;, else &#x27;F&#x27;.</li>
+<li><strong>Step 6:</strong> Print total, percentage, and grade.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int s1, s2, s3, s4, s5, total;
+    float percentage;
+    char grade;
+
+    printf(&quot;Enter marks of 5 subjects: &quot;);
+    scanf(&quot;%d %d %d %d %d&quot;, &amp;s1, &amp;s2, &amp;s3, &amp;s4, &amp;s5);
+
+    total = s1 + s2 + s3 + s4 + s5;
+    percentage = (total / 500.0) * 100;
+
+    if (percentage &gt;= 90)
+        grade = &#x27;O&#x27;;
+    else if (percentage &gt;= 80)
+        grade = &#x27;A&#x27;;
+    else if (percentage &gt;= 70)
+        grade = &#x27;B&#x27;;
+    else if (percentage &gt;= 60)
+        grade = &#x27;C&#x27;;
+    else if (percentage &gt;= 50)
+        grade = &#x27;D&#x27;;
+    else
+        grade = &#x27;F&#x27;;
+
+    printf(&quot;Total = %d, Percentage = %.2f%%, Grade = %c\n&quot;, total, percentage, grade);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter marks of 5 subjects: 85 90 88 92 80
+
+Sample Output:
+Total = 435, Percentage = 87.00%, Grade = A</pre>
+</div></article><article class="q-card" id="u2-q8" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q08</span>
+        <h3 class="q-title">Discuss the syntax for declaration, initialization and accessing of 2D array elements with an example.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>A <strong>Two-Dimensional (2D) Array</strong> is a collection of elements of the same data type organized in the form of rows and columns (like a matrix).</p>
+<p><strong>1. Declaration of 2D Array:</strong><br>
+<strong>Syntax:</strong> <code>data_type array_name[rows][columns];</code> &nbsp;|&nbsp; <strong>Example:</strong> <code>int a[2][3];</code> (2 rows, 3 columns).</p>
+<p><strong>2. Initialization of 2D Array:</strong></p>
+<ul>
+    <li><strong>Compile-Time Initialization:</strong><br>
+    <strong>Syntax:</strong> <code>data_type array_name[rows][cols] = {{r0_vals}, {r1_vals}};</code><br>
+    <strong>Example:</strong> <code>int a[2][3] = {{10, 20, 30}, {40, 50, 60}};</code></li>
+    <li><strong>Run-Time Initialization:</strong> Using nested <code>for</code> loops.<br>
+    <strong>Syntax:</strong> <code>for(i=0; i&lt;rows; i++) for(j=0; j&lt;cols; j++) scanf("%d", &amp;a[i][j]);</code></li>
+</ul>
+<p><strong>3. Accessing 2D Array Elements:</strong> Accessed using both row index and column index.<br>
+<strong>Syntax:</strong> <code>array_name[row_index][column_index];</code> &nbsp;|&nbsp; <strong>Example:</strong> <code>a[1][2]</code> accesses row 1, column 2 (<code>60</code>).</p>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a[2][3] = {{10, 20, 30}, {40, 50, 60}};
+    int i, j;
+
+    printf(&quot;Element at a[1][2] = %d\n&quot;, a[1][2]);
+    printf(&quot;Matrix elements:\n&quot;);
+    for (i = 0; i &lt; 2; i++)
+    {
+        for (j = 0; j &lt; 3; j++)
+            printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre>
+        
+</div></article><article class="q-card" id="u2-q9" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q09</span>
+        <h3 class="q-title">Develop a C program to generate Multiplication Table.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, range, i, and result.</li>
+<li><strong>Step 3:</strong> Read the number n and table range from the user.</li>
+<li><strong>Step 4:</strong> Repeat for i = 1 to range:</li>
+<li><strong>Step 5:</strong> Calculate result = n * i.</li>
+<li><strong>Step 6:</strong> Display n, i, and result in format &quot;n x i = result&quot;.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, range, i, result;
+    printf(&quot;Enter a number: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;Enter table range: &quot;);
+    scanf(&quot;%d&quot;, &amp;range);
+
+    for (i = 1; i &lt;= range; i++)
+    {
+        result = n * i;
+        printf(&quot;%d x %d = %d\n&quot;, n, i, result);
+    }
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a number: 5
+Enter table range: 5
+
+Sample Output:
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25</pre>
+</div></article><article class="q-card" id="u2-q10" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q10</span>
+        <h3 class="q-title">Discuss the Syntax and flow chart for switch statement.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>The <strong>switch statement</strong> is a multi-way decision-making control structure that tests a variable or integer/character expression against a list of constant <code>case</code> values. When a match is found, the corresponding block executes until a <code>break;</code> statement is encountered.</p>
+<div class="split-grid">
+    <div>
+        <p><strong>Syntax:</strong></p>
+        <pre class="code-box">switch (expression)
+{
+    case constant1:
+        // statements
+        break;
+    case constant2:
+        // statements
+        break;
+    default:
+        // default statements
+        break;
+}</pre>
+    </div>
+    <div>
+        <p><strong>Flowchart:</strong></p>
+        <svg viewBox="0 0 265 240" xmlns="http://www.w3.org/2000/svg" class="flow-svg">
+          <defs><marker id="arr_sw" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#18181b"/></marker></defs>
+          <rect x="45" y="6" width="110" height="24" fill="#18181b" stroke="#18181b" stroke-width="1.3"/>
+          <text x="100" y="21" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">Switch expression</text>
+          <line x1="100" y1="30" x2="100" y2="45" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_sw)"/>
+          <polygon points="100,46 135,66 100,86 65,66" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.3"/>
+          <text x="100" y="69" text-anchor="middle" font-size="9.5">Case 1</text>
+          <line x1="135" y1="66" x2="162" y2="66" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_sw)"/>
+          <text x="148" y="61" font-size="8.5" fill="#15803d">True</text>
+          <rect x="164" y="54" width="82" height="24" fill="#ffffff" stroke="#18181b" stroke-width="1.3"/>
+          <text x="205" y="69" text-anchor="middle" font-size="9">Case 1; break;</text>
+          <line x1="100" y1="86" x2="100" y2="103" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_sw)"/>
+          <text x="84" y="97" font-size="8.5" fill="#e11d2a">False</text>
+          <polygon points="100,104 135,124 100,144 65,124" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.3"/>
+          <text x="100" y="127" text-anchor="middle" font-size="9.5">Case 2</text>
+          <line x1="135" y1="124" x2="162" y2="124" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_sw)"/>
+          <text x="148" y="119" font-size="8.5" fill="#15803d">True</text>
+          <rect x="164" y="112" width="82" height="24" fill="#ffffff" stroke="#18181b" stroke-width="1.3"/>
+          <text x="205" y="127" text-anchor="middle" font-size="9">Case 2; break;</text>
+          <line x1="100" y1="144" x2="100" y2="162" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_sw)"/>
+          <text x="84" y="156" font-size="8.5" fill="#e11d2a">False</text>
+          <rect x="65" y="164" width="70" height="22" fill="#f4f4f5" stroke="#18181b" stroke-width="1.3"/>
+          <text x="100" y="178" text-anchor="middle" font-size="9.5">default</text>
+          <line x1="135" y1="175" x2="162" y2="175" stroke="#18181b" stroke-width="1.3" marker-end="url(#arr_sw)"/>
+          <rect x="164" y="163" width="82" height="24" fill="#ffffff" stroke="#18181b" stroke-width="1.3"/>
+          <text x="205" y="178" text-anchor="middle" font-size="9">default block</text>
+          <line x1="246" y1="66" x2="256" y2="66" stroke="#18181b" stroke-width="1.2"/>
+          <line x1="246" y1="124" x2="256" y2="124" stroke="#18181b" stroke-width="1.2"/>
+          <line x1="246" y1="175" x2="256" y2="175" stroke="#18181b" stroke-width="1.2"/>
+          <line x1="256" y1="66" x2="256" y2="215" stroke="#18181b" stroke-width="1.2"/>
+          <line x1="256" y1="215" x2="152" y2="215" stroke="#18181b" stroke-width="1.2" marker-end="url(#arr_sw)"/>
+          <rect x="50" y="203" width="100" height="24" fill="#e11d2a" stroke="#e11d2a" stroke-width="1.3"/>
+          <text x="100" y="218" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">Stmt after switch</text>
+        </svg>
+    </div>
+</div>
+
+</div></article><article class="q-card" id="u2-q11" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q11</span>
+        <h3 class="q-title">Construct a calculator using a C program that performs arithmetic operations using switch statement.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables a, b and character variable op.</li>
+<li><strong>Step 3:</strong> Read the arithmetic operator (+, -, *, /, %) into op.</li>
+<li><strong>Step 4:</strong> Read two operands a and b.</li>
+<li><strong>Step 5:</strong> Use switch(op) to match the operator:</li>
+<li><strong>Step 6:</strong> Case &#x27;+&#x27;: print a + b; break.</li>
+<li><strong>Step 7:</strong> Case &#x27;-&#x27;: print a - b; break.</li>
+<li><strong>Step 8:</strong> Case &#x27;*&#x27;: print a * b; break.</li>
+<li><strong>Step 9:</strong> Case &#x27;/&#x27;: if b != 0 print a / b, else print division by zero error; break.</li>
+<li><strong>Step 10:</strong> Case &#x27;%&#x27;: print a % b; break.</li>
+<li><strong>Step 11:</strong> Default: print &quot;Invalid operator&quot;.</li>
+<li><strong>Step 12:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a, b;
+    char op;
+
+    printf(&quot;Enter an operator (+, -, *, /, %%): &quot;);
+    scanf(&quot;%c&quot;, &amp;op);
+    printf(&quot;Enter two numbers: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+
+    switch (op)
+    {
+        case &#x27;+&#x27;:
+            printf(&quot;Sum = %d\n&quot;, a + b);
+            break;
+        case &#x27;-&#x27;:
+            printf(&quot;Difference = %d\n&quot;, a - b);
+            break;
+        case &#x27;*&#x27;:
+            printf(&quot;Product = %d\n&quot;, a * b);
+            break;
+        case &#x27;/&#x27;:
+            if (b != 0)
+                printf(&quot;Quotient = %d\n&quot;, a / b);
+            else
+                printf(&quot;Error: Division by zero\n&quot;);
+            break;
+        case &#x27;%&#x27;:
+            printf(&quot;Remainder = %d\n&quot;, a % b);
+            break;
+        default:
+            printf(&quot;Invalid operator\n&quot;);
+    }
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter an operator (+, -, *, /, %): *
+Enter two numbers: 6 7
+
+Sample Output:
+Product = 42</pre>
+</div></article><article class="q-card" id="u2-q12" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q12</span>
+        <h3 class="q-title">Differentiate 1D and 2D Arrays.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<div class="table-wrap">
+<table>
+    <tr><th>Feature</th><th>1D Array (One-Dimensional)</th><th>2D Array (Two-Dimensional)</th></tr>
+    <tr><td><strong>Definition</strong></td><td>Stores elements in a single linear row/list.</td><td>Stores elements in rows and columns (matrix form).</td></tr>
+    <tr><td><strong>Declaration Syntax</strong></td><td><code>data_type array_name[size];</code><br>Example: <code>int a[5];</code></td><td><code>data_type array_name[rows][cols];</code><br>Example: <code>int a[2][3];</code></td></tr>
+    <tr><td><strong>Number of Subscripts</strong></td><td>Requires only <strong>one index</strong>: <code>a[i]</code>.</td><td>Requires <strong>two indices</strong>: <code>a[i][j]</code>.</td></tr>
+    <tr><td><strong>Data Organization</strong></td><td>Linear sequence of elements.</td><td>Tabular / Grid structure (rows &times; columns).</td></tr>
+    <tr><td><strong>Loops for Traversal</strong></td><td>Typically requires a single loop.</td><td>Typically requires nested loops (outer for rows, inner for columns).</td></tr>
+    <tr><td><strong>Applications</strong></td><td>List of student marks, temperatures, linear search.</td><td>Matrix addition/multiplication, tables, image pixels.</td></tr>
+</table>
+</div>
+
+</div></article><article class="q-card" id="u2-q13" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q13</span>
+        <h3 class="q-title">Develop a C program to check whether a given number is prime or not.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, i, and initialize count = 0.</li>
+<li><strong>Step 3:</strong> Read a number n from the user.</li>
+<li><strong>Step 4:</strong> Repeat for i = 1 to n:</li>
+<li><strong>Step 5:</strong> If n % i == 0, increment count by 1 (count++).</li>
+<li><strong>Step 6:</strong> After the loop, check if count == 2.</li>
+<li><strong>Step 7:</strong> If true, print &quot;Prime Number&quot;; otherwise print &quot;Not a Prime Number&quot;.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, count = 0;
+    printf(&quot;Enter a number: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    for (i = 1; i &lt;= n; i++)
+    {
+        if (n % i == 0)
+            count++;
+    }
+
+    if (count == 2)
+        printf(&quot;%d is a Prime Number\n&quot;, n);
+    else
+        printf(&quot;%d is Not a Prime Number\n&quot;, n);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a number: 7
+
+Sample Output:
+7 is a Prime Number</pre>
+</div></article><article class="q-card" id="u2-q14" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q14</span>
+        <h3 class="q-title">Discuss the Syntax and flow chart for nested if.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>A <strong>nested if statement</strong> is an <code>if</code> statement placed inside another <code>if</code> or <code>else</code> block. It is used when one decision depends on the result of a previous condition.</p>
+<div class="split-grid">
+    <div>
+        <p><strong>Syntax:</strong></p>
+        <pre class="code-box">if (condition1)
+{
+    if (condition2)
+    {
+        // Statement 1
+    }
+    else
+    {
+        // Statement 2
+    }
+}
+else
+{
+    if (condition3)
+    {
+        // Statement 3
+    }
+    else
+    {
+        // Statement 4
+    }
+}</pre>
+    </div>
+    <div>
+        <p><strong>Flowchart:</strong></p>
+        <svg viewBox="0 0 280 235" xmlns="http://www.w3.org/2000/svg" class="flow-svg">
+          <defs><marker id="arr_ni" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#18181b"/></marker></defs>
+          <rect x="105" y="4" width="70" height="22" rx="11" fill="#18181b" stroke="#18181b" stroke-width="1.2"/>
+          <text x="140" y="18" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">START</text>
+          <line x1="140" y1="26" x2="140" y2="38" stroke="#18181b" stroke-width="1.2" marker-end="url(#arr_ni)"/>
+          <polygon points="140,40 185,62 140,84 95,62" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.2"/>
+          <text x="140" y="65" text-anchor="middle" font-size="9">Cond 1?</text>
+          <line x1="95" y1="62" x2="68" y2="62" stroke="#18181b" stroke-width="1.2"/>
+          <line x1="68" y1="62" x2="68" y2="88" stroke="#18181b" stroke-width="1.2" marker-end="url(#arr_ni)"/>
+          <text x="76" y="57" font-size="8.5" fill="#15803d">True</text>
+          <polygon points="68,90 105,110 68,130 31,110" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.2"/>
+          <text x="68" y="113" text-anchor="middle" font-size="8.5">Cond 2?</text>
+          <line x1="185" y1="62" x2="212" y2="62" stroke="#18181b" stroke-width="1.2"/>
+          <line x1="212" y1="62" x2="212" y2="88" stroke="#18181b" stroke-width="1.2" marker-end="url(#arr_ni)"/>
+          <text x="190" y="57" font-size="8.5" fill="#e11d2a">False</text>
+          <polygon points="212,90 249,110 212,130 175,110" fill="#fff1f2" stroke="#e11d2a" stroke-width="1.2"/>
+          <text x="212" y="113" text-anchor="middle" font-size="8.5">Cond 3?</text>
+          <line x1="31" y1="110" x2="26" y2="110" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="26" y1="110" x2="26" y2="146" stroke="#18181b" stroke-width="1.1" marker-end="url(#arr_ni)"/>
+          <rect x="4" y="148" width="52" height="22" fill="#ffffff" stroke="#18181b" stroke-width="1.1"/>
+          <text x="30" y="162" text-anchor="middle" font-size="8.5">Stmt 1</text>
+
+          <line x1="105" y1="110" x2="108" y2="110" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="108" y1="110" x2="108" y2="146" stroke="#18181b" stroke-width="1.1" marker-end="url(#arr_ni)"/>
+          <rect x="78" y="148" width="54" height="22" fill="#ffffff" stroke="#18181b" stroke-width="1.1"/>
+          <text x="105" y="162" text-anchor="middle" font-size="8.5">Stmt 2</text>
+
+          <line x1="175" y1="110" x2="172" y2="110" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="172" y1="110" x2="172" y2="146" stroke="#18181b" stroke-width="1.1" marker-end="url(#arr_ni)"/>
+          <rect x="148" y="148" width="54" height="22" fill="#ffffff" stroke="#18181b" stroke-width="1.1"/>
+          <text x="175" y="162" text-anchor="middle" font-size="8.5">Stmt 3</text>
+
+          <line x1="249" y1="110" x2="254" y2="110" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="254" y1="110" x2="254" y2="146" stroke="#18181b" stroke-width="1.1" marker-end="url(#arr_ni)"/>
+          <rect x="224" y="148" width="52" height="22" fill="#ffffff" stroke="#18181b" stroke-width="1.1"/>
+          <text x="250" y="162" text-anchor="middle" font-size="8.5">Stmt 4</text>
+
+          <line x1="30" y1="170" x2="30" y2="190" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="105" y1="170" x2="105" y2="190" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="175" y1="170" x2="175" y2="190" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="250" y1="170" x2="250" y2="190" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="30" y1="190" x2="250" y2="190" stroke="#18181b" stroke-width="1.1"/>
+          <line x1="140" y1="190" x2="140" y2="205" stroke="#18181b" stroke-width="1.2" marker-end="url(#arr_ni)"/>
+          <rect x="105" y="207" width="70" height="20" rx="10" fill="#e11d2a" stroke="#e11d2a" stroke-width="1.2"/>
+          <text x="140" y="220" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">STOP</text>
+        </svg>
+    </div>
+</div>
+
+</div></article><article class="q-card" id="u2-q15" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q15</span>
+        <h3 class="q-title">Construct a C program to find the transpose of a given matrix.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Read the number of rows r and columns c.</li>
+<li><strong>Step 3:</strong> Declare original matrix a[r][c] and transpose matrix t[c][r].</li>
+<li><strong>Step 4:</strong> Read elements of matrix a using nested for loops.</li>
+<li><strong>Step 5:</strong> Compute transpose by interchanging rows and columns: t[j][i] = a[i][j].</li>
+<li><strong>Step 6:</strong> Display the transpose matrix t of order c x r using nested for loops.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int r, c, i, j;
+    printf(&quot;Enter rows and columns: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;r, &amp;c);
+
+    int a[r][c], t[c][r];
+
+    printf(&quot;Enter matrix elements:\n&quot;);
+    for (i = 0; i &lt; r; i++)
+        for (j = 0; j &lt; c; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+
+    // Finding transpose
+    for (i = 0; i &lt; r; i++)
+        for (j = 0; j &lt; c; j++)
+            t[j][i] = a[i][j];
+
+    printf(&quot;Transpose Matrix:\n&quot;);
+    for (i = 0; i &lt; c; i++)
+    {
+        for (j = 0; j &lt; r; j++)
+            printf(&quot;%d &quot;, t[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter rows and columns: 2 3
+Enter matrix elements:
+1 2 3
+4 5 6
+
+Sample Output:
+Transpose Matrix:
+1 4
+2 5
+3 6</pre>
+</div></article><article class="q-card" id="u2-q16" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q16</span>
+        <h3 class="q-title">Discuss the Syntax of for, while and do-while loop.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p><strong>Loops (Iterative Statements)</strong> execute a block of code repeatedly as long as a specified condition remains true.</p>
+<p><strong>1. for Loop (Entry-Controlled):</strong> Used when the number of iterations is known in advance.</p>
+<pre class="code-box">for (initialization; condition; update)
+{
+    // Loop body statements
+}</pre>
+<ul>
+    <li><em>Initialization:</em> Sets the starting value of the loop counter (executes once).</li>
+    <li><em>Condition:</em> Evaluated before every iteration; loop runs while true.</li>
+    <li><em>Update:</em> Increments/decrements the counter after each iteration.</li>
+</ul>
+<p><strong>2. while Loop (Entry-Controlled):</strong> Used when the number of iterations is not known beforehand.</p>
+<pre class="code-box">initialization;
+while (condition)
+{
+    // Loop body statements
+    update;
+}</pre>
+<p><strong>3. do-while Loop (Exit-Controlled):</strong> Executes the loop body at least once before testing the condition.</p>
+<pre class="code-box">initialization;
+do
+{
+    // Loop body statements
+    update;
+} while (condition);</pre>
+
+</div></article><article class="q-card" id="u2-q17" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q17</span>
+        <h3 class="q-title">Develop a C program to check whether a given number is a palindrome.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, temp, rem, and initialize rev = 0.</li>
+<li><strong>Step 3:</strong> Read a number n from the user and store a copy in temp = n.</li>
+<li><strong>Step 4:</strong> Repeat while n &gt; 0:</li>
+<li><strong>Step 5:</strong> Extract last digit: rem = n % 10.</li>
+<li><strong>Step 6:</strong> Build reversed number: rev = rev * 10 + rem.</li>
+<li><strong>Step 7:</strong> Remove last digit: n = n / 10.</li>
+<li><strong>Step 8:</strong> If temp == rev, print &quot;Palindrome Number&quot;; else print &quot;Not a Palindrome Number&quot;.</li>
+<li><strong>Step 9:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, temp, rem, rev = 0;
+    printf(&quot;Enter a number: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    temp = n;
+    while (n &gt; 0)
+    {
+        rem = n % 10;
+        rev = rev * 10 + rem;
+        n = n / 10;
+    }
+
+    if (temp == rev)
+        printf(&quot;%d is a Palindrome Number\n&quot;, temp);
+    else
+        printf(&quot;%d is Not a Palindrome Number\n&quot;, temp);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a number: 121
+
+Sample Output:
+121 is a Palindrome Number</pre>
+</div></article><article class="q-card" id="u2-q18" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q18</span>
+        <h3 class="q-title">Implement a C program to reverse the elements of a one-dimensional integer array.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, i, j, and temp.</li>
+<li><strong>Step 3:</strong> Read the array size n and declare array a[n].</li>
+<li><strong>Step 4:</strong> Read n array elements using a for loop.</li>
+<li><strong>Step 5:</strong> Initialize i = 0 and j = n - 1.</li>
+<li><strong>Step 6:</strong> Repeat using a for loop while i &lt; j: swap a[i] and a[j] using temp, then increment i and decrement j.</li>
+<li><strong>Step 7:</strong> Display the reversed array elements.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, j, temp;
+    printf(&quot;Enter array size: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    int a[n];
+    printf(&quot;Enter %d elements: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+
+    // Reverse array by swapping
+    for (i = 0, j = n - 1; i &lt; j; i++, j--)
+    {
+        temp = a[i];
+        a[i] = a[j];
+        a[j] = temp;
+    }
+
+    printf(&quot;Reversed array: &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%d &quot;, a[i]);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter array size: 5
+Enter 5 elements: 10 20 30 40 50
+
+Sample Output:
+Reversed array: 50 40 30 20 10</pre>
+</div></article><article class="q-card" id="u2-q19" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q19</span>
+        <h3 class="q-title">Apply matrix multiplication rules to develop a C program for multiplying two matrices.</h3>
+    </header>
+    <div class="q-body">
+    
+<p><strong>Matrix Multiplication Rule:</strong> Two matrices <em>A (m &times; n)</em> and <em>B (n &times; p)</em> can be multiplied only if the number of columns in the first matrix equals the number of rows in the second matrix (<code>c1 == r2</code>). The resultant matrix <em>C</em> will have order <em>m &times; p</em>.</p>
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Read rows and columns of Matrix A (r1, c1) and Matrix B (r2, c2).</li>
+<li><strong>Step 3:</strong> Check if c1 != r2. If not equal, display &quot;Matrix multiplication is not possible&quot; and stop.</li>
+<li><strong>Step 4:</strong> Declare matrices a[r1][c1], b[r2][c2], and c[r1][c2], and read elements of A and B.</li>
+<li><strong>Step 5:</strong> Use three nested loops: i from 0 to r1-1, j from 0 to c2-1, and k from 0 to c1-1.</li>
+<li><strong>Step 6:</strong> Initialize c[i][j] = 0, then compute c[i][j] += a[i][k] * b[k][j].</li>
+<li><strong>Step 7:</strong> Display the resultant matrix c.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int r1, c1, r2, c2, i, j, k;
+    printf(&quot;Enter rows and columns of A: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;r1, &amp;c1);
+    printf(&quot;Enter rows and columns of B: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;r2, &amp;c2);
+
+    if (c1 != r2)
+    {
+        printf(&quot;Matrix multiplication is not possible\n&quot;);
+        return 0;
+    }
+
+    int a[r1][c1], b[r2][c2], c[r1][c2];
+
+    printf(&quot;Enter elements of A:\n&quot;);
+    for (i = 0; i &lt; r1; i++)
+        for (j = 0; j &lt; c1; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+
+    printf(&quot;Enter elements of B:\n&quot;);
+    for (i = 0; i &lt; r2; i++)
+        for (j = 0; j &lt; c2; j++)
+            scanf(&quot;%d&quot;, &amp;b[i][j]);
+
+    // Matrix multiplication
+    for (i = 0; i &lt; r1; i++)
+    {
+        for (j = 0; j &lt; c2; j++)
+        {
+            c[i][j] = 0;
+            for (k = 0; k &lt; c1; k++)
+            {
+                c[i][j] += a[i][k] * b[k][j];
+            }
+        }
+    }
+
+    printf(&quot;Resultant Matrix:\n&quot;);
+    for (i = 0; i &lt; r1; i++)
+    {
+        for (j = 0; j &lt; c2; j++)
+            printf(&quot;%d &quot;, c[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter rows and columns of A: 2 2
+Enter rows and columns of B: 2 2
+Enter elements of A: 1 2 3 4
+Enter elements of B: 5 6 7 8
+
+Sample Output:
+Resultant Matrix:
+19 22
+43 50</pre>
+</div></article><article class="q-card" id="u2-q20" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q20</span>
+        <h3 class="q-title">Discuss about command line arguments.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p><strong>Command Line Arguments</strong> are values passed to a C program from the command prompt/terminal at the time of program execution. They allow passing inputs directly without using <code>scanf()</code>.</p>
+<p><strong>Syntax:</strong> <code>int main(int argc, char *argv[])</code></p>
+<ul>
+    <li><strong><code>argc</code> (Argument Count):</strong> An integer storing the total number of arguments passed, including the program name itself (minimum value is 1).</li>
+    <li><strong><code>argv</code> (Argument Vector):</strong> An array of character pointers (strings) storing each argument:
+        <ul>
+            <li><code>argv[0]</code> stores the executable program name.</li>
+            <li><code>argv[1]</code> stores the first user argument, <code>argv[2]</code> the second, and so on.</li>
+        </ul>
+    </li>
+</ul>
+<p><strong>Note:</strong> All command line arguments are received as strings; numeric arguments must be converted using <code>atoi()</code> or <code>atof()</code> (from <code>&lt;stdlib.h&gt;</code>).</p>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+int main(int argc, char *argv[])
+{
+    int i, sum = 0;
+    printf(&quot;Program Name: %s\n&quot;, argv[0]);
+    printf(&quot;Total Arguments: %d\n&quot;, argc);
+
+    for (i = 1; i &lt; argc; i++)
+    {
+        sum = sum + atoi(argv[i]);
+    }
+    printf(&quot;Sum of numeric arguments = %d\n&quot;, sum);
+    return 0;
+}</pre>
+        
+<div class="section-label">Sample Output</div>
+<pre class="io-box">Command Execution:
+./program 10 20 30
+
+Output:
+Program Name: ./program
+Total Arguments: 4
+Sum of numeric arguments = 60</pre>
+</div></article><article class="q-card" id="u2-q21" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q21</span>
+        <h3 class="q-title">Determine the minimum and maximum elements in one-dimensional integer array using C program.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, i, largest, and smallest.</li>
+<li><strong>Step 3:</strong> Read array size n and declare array a[n].</li>
+<li><strong>Step 4:</strong> Read n elements into array a.</li>
+<li><strong>Step 5:</strong> Initialize largest = a[0] and smallest = a[0].</li>
+<li><strong>Step 6:</strong> Traverse from i = 1 to n - 1: if a[i] &gt; largest, update largest = a[i]; if a[i] &lt; smallest, update smallest = a[i].</li>
+<li><strong>Step 7:</strong> Display largest and smallest elements.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, largest, smallest;
+    printf(&quot;Enter array size: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    int a[n];
+    printf(&quot;Enter %d elements: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+
+    largest = a[0];
+    smallest = a[0];
+
+    for (i = 1; i &lt; n; i++)
+    {
+        if (a[i] &gt; largest)
+            largest = a[i];
+        if (a[i] &lt; smallest)
+            smallest = a[i];
+    }
+
+    printf(&quot;Largest Element = %d\n&quot;, largest);
+    printf(&quot;Smallest Element = %d\n&quot;, smallest);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter array size: 5
+Enter 5 elements: 10 40 20 50 30
+
+Sample Output:
+Largest Element = 50
+Smallest Element = 10</pre>
+</div></article><article class="q-card" id="u2-q22" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q22</span>
+        <h3 class="q-title">Develop a C program to perform linear search on 1D array.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, i, key, and initialize found = 0.</li>
+<li><strong>Step 3:</strong> Read array size n and n elements into array a[n].</li>
+<li><strong>Step 4:</strong> Read the search element key.</li>
+<li><strong>Step 5:</strong> Repeat for i = 0 to n - 1: if a[i] == key, set found = 1, print position i + 1, and break.</li>
+<li><strong>Step 6:</strong> If found == 0, print &quot;Element not found&quot;.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, key, found = 0;
+    printf(&quot;Enter array size: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    int a[n];
+    printf(&quot;Enter %d elements: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+
+    printf(&quot;Enter element to search: &quot;);
+    scanf(&quot;%d&quot;, &amp;key);
+
+    for (i = 0; i &lt; n; i++)
+    {
+        if (a[i] == key)
+        {
+            found = 1;
+            printf(&quot;Element found at position %d\n&quot;, i + 1);
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf(&quot;Element not found\n&quot;);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter array size: 5
+Enter 5 elements: 10 20 30 40 50
+Enter element to search: 30
+
+Sample Output:
+Element found at position 3</pre>
+</div></article><article class="q-card" id="u2-q23" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q23</span>
+        <h3 class="q-title">Develop a C program to perform addition of two matrices.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare variables r, c, i, and j, and read rows r and columns c.</li>
+<li><strong>Step 3:</strong> Declare three 2D arrays a[r][c], b[r][c], and sum[r][c].</li>
+<li><strong>Step 4:</strong> Read elements of first matrix a and second matrix b using nested for loops.</li>
+<li><strong>Step 5:</strong> Add corresponding elements: sum[i][j] = a[i][j] + b[i][j].</li>
+<li><strong>Step 6:</strong> Display the resultant matrix sum.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int r, c, i, j;
+    printf(&quot;Enter rows and columns: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;r, &amp;c);
+
+    int a[r][c], b[r][c], sum[r][c];
+
+    printf(&quot;Enter first matrix elements:\n&quot;);
+    for (i = 0; i &lt; r; i++)
+        for (j = 0; j &lt; c; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+
+    printf(&quot;Enter second matrix elements:\n&quot;);
+    for (i = 0; i &lt; r; i++)
+        for (j = 0; j &lt; c; j++)
+            scanf(&quot;%d&quot;, &amp;b[i][j]);
+
+    // Matrix addition
+    for (i = 0; i &lt; r; i++)
+        for (j = 0; j &lt; c; j++)
+            sum[i][j] = a[i][j] + b[i][j];
+
+    printf(&quot;Sum of matrices:\n&quot;);
+    for (i = 0; i &lt; r; i++)
+    {
+        for (j = 0; j &lt; c; j++)
+            printf(&quot;%d &quot;, sum[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter rows and columns: 2 2
+Enter first matrix: 1 2 3 4
+Enter second matrix: 5 6 7 8
+
+Sample Output:
+Sum of matrices:
+6 8
+10 12</pre>
+</div></article><article class="q-card" id="u2-q24" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q24</span>
+        <h3 class="q-title">Develop a C program to display prime numbers from 1 to N.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare integer variables n, i, j, and count.</li>
+<li><strong>Step 3:</strong> Read upper limit n from the user.</li>
+<li><strong>Step 4:</strong> Outer loop: for i = 2 to n, set count = 0.</li>
+<li><strong>Step 5:</strong> Inner loop: for j = 1 to i, if i % j == 0 increment count.</li>
+<li><strong>Step 6:</strong> If count == 2, print i as a prime number.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, j, count;
+    printf(&quot;Enter N value: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    printf(&quot;Prime numbers from 1 to %d are: &quot;, n);
+    for (i = 2; i &lt;= n; i++)
+    {
+        count = 0;
+        for (j = 1; j &lt;= i; j++)
+        {
+            if (i % j == 0)
+                count++;
+        }
+        if (count == 2)
+            printf(&quot;%d &quot;, i);
+    }
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter N value: 20
+
+Sample Output:
+Prime numbers from 1 to 20 are: 2 3 5 7 11 13 17 19</pre>
+</div></article><article class="q-card" id="u2-q25" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q25</span>
+        <h3 class="q-title">Discuss any 2 operations on arrays with an example program.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>Common operations performed on 1D arrays include <strong>Traversal</strong>, <strong>Insertion</strong>, <strong>Deletion</strong>, <strong>Searching</strong>, and <strong>Updating</strong>.</p>
+<p><strong>1. Traversal:</strong> Accessing and displaying each element of an array sequentially from index <code>0</code> to <code>n - 1</code>.</p>
+<p><strong>2. Insertion:</strong> Adding a new element at a specified position <code>pos</code> by shifting existing elements from index <code>n - 1</code> down to <code>pos - 1</code> one place to the right.</p>
+
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Read array size n and n elements into array a.</li>
+<li><strong>Step 3:</strong> Traverse and display the original array.</li>
+<li><strong>Step 4:</strong> Read the insertion position pos and new element value.</li>
+<li><strong>Step 5:</strong> Shift elements right from i = n down to pos: a[i] = a[i - 1].</li>
+<li><strong>Step 6:</strong> Insert a[pos - 1] = value and increment n.</li>
+<li><strong>Step 7:</strong> Traverse and display the updated array.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int a[50], n, i, pos, value;
+    printf(&quot;Enter array size: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    printf(&quot;Enter %d elements: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+
+    // 1. Traversal
+    printf(&quot;Original Array: &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%d &quot;, a[i]);
+
+    // 2. Insertion
+    printf(&quot;\nEnter position and value to insert: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;pos, &amp;value);
+
+    for (i = n; i &gt;= pos; i--)
+        a[i] = a[i - 1];
+    a[pos - 1] = value;
+    n++;
+
+    printf(&quot;Array after insertion: &quot;);
+    for (i = 0; i &lt; n; i++)
+        printf(&quot;%d &quot;, a[i]);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter array size: 5
+Enter 5 elements: 10 20 30 40 50
+Enter position and value to insert: 3 25
+
+Sample Output:
+Original Array: 10 20 30 40 50
+Array after insertion: 10 20 25 30 40 50</pre>
+</div></article><article class="q-card" id="u2-q26" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q26</span>
+        <h3 class="q-title">Develop a C program to check whether the given number is even or odd.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare an integer variable n.</li>
+<li><strong>Step 3:</strong> Read an integer n from the user.</li>
+<li><strong>Step 4:</strong> Check if n % 2 == 0.</li>
+<li><strong>Step 5:</strong> If true, print &quot;Even Number&quot;; otherwise print &quot;Odd Number&quot;.</li>
+<li><strong>Step 6:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    int n;
+    printf(&quot;Enter a number: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    if (n % 2 == 0)
+        printf(&quot;%d is an Even Number\n&quot;, n);
+    else
+        printf(&quot;%d is an Odd Number\n&quot;, n);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a number: 17
+
+Sample Output:
+17 is an Odd Number</pre>
+</div></article><article class="q-card" id="u2-q27" data-unit="2">
+
+    <header class="q-header">
+        <span class="q-badge">Q27</span>
+        <h3 class="q-title">Differentiate break statement and continue statements.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<div class="table-wrap">
+<table>
+    <tr><th>Feature</th><th>break Statement</th><th>continue Statement</th></tr>
+    <tr><td><strong>Purpose</strong></td><td>Terminates the enclosing loop or switch immediately.</td><td>Skips the remaining statements of the current iteration and jumps to the next iteration.</td></tr>
+    <tr><td><strong>Control Flow</strong></td><td>Transfers control outside the loop body.</td><td>Transfers control to the condition/update step of the same loop.</td></tr>
+    <tr><td><strong>Applicable In</strong></td><td>Loops (<code>for</code>, <code>while</code>, <code>do-while</code>) and <code>switch</code>.</td><td>Only in loops (<code>for</code>, <code>while</code>, <code>do-while</code>); not in <code>switch</code>.</td></tr>
+    <tr><td><strong>Nested Loops</strong></td><td>Exits only the innermost loop containing it.</td><td>Skips the current iteration of the innermost loop only.</td></tr>
+    <tr><td><strong>Syntax</strong></td><td><code>break;</code></td><td><code>continue;</code></td></tr>
+</table>
+</div>
+
+</div></article>
+    </section>
+
+    <section class="unit-section" data-unit-section="3">
+        <div class="unit-banner">
+            <div class="unit-kicker">Chapter</div>
+            <div class="unit-num">Unit Three</div>
+            <div class="unit-desc">Strings &amp; String Handling Functions</div>
+        </div>
+        <article class="q-card" id="u3-q1" data-unit="3">
+
+    <header class="q-header">
+        <span class="q-badge">Q01</span>
+        <h3 class="q-title">Explain various string handling functions with an example program.</h3>
+    </header>
+    <div class="q-body">
+    
+
+<p>A <strong>string</strong> in C is a one-dimensional array of characters terminated by a null character (<code>'\0'</code>). C provides predefined string handling functions in the <code>&lt;string.h&gt;</code> header file:</p>
+<div class="table-wrap">
+<table>
+    <tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr>
+    <tr><td><code>strlen()</code></td><td><code>strlen(str)</code></td><td>Returns the length of the string (number of characters excluding <code>'\0'</code>).</td></tr>
+    <tr><td><code>strcpy()</code></td><td><code>strcpy(dest, src)</code></td><td>Copies contents of source string <code>src</code> into destination <code>dest</code>.</td></tr>
+    <tr><td><code>strcat()</code></td><td><code>strcat(dest, src)</code></td><td>Concatenates (appends) <code>src</code> at the end of <code>dest</code>.</td></tr>
+    <tr><td><code>strcmp()</code></td><td><code>strcmp(s1, s2)</code></td><td>Compares two strings lexicographically. Returns <code>0</code> if equal, <code>&lt;0</code> if <code>s1 &lt; s2</code>, <code>&gt;0</code> if <code>s1 &gt; s2</code>.</td></tr>
+    <tr><td><code>strncpy()</code></td><td><code>strncpy(dest, src, n)</code></td><td>Copies the first <code>n</code> characters from <code>src</code> to <code>dest</code>.</td></tr>
+    <tr><td><code>strncmp()</code></td><td><code>strncmp(s1, s2, n)</code></td><td>Compares the first <code>n</code> characters of <code>s1</code> and <code>s2</code>.</td></tr>
+    <tr><td><code>strrev()</code></td><td><code>strrev(str)</code></td><td>Reverses the characters of a string in-place (compiler-dependent).</td></tr>
+    <tr><td><code>strupr()</code> / <code>strlwr()</code></td><td><code>strupr(str)</code> / <code>strlwr(str)</code></td><td>Converts string characters to uppercase / lowercase (compiler-dependent).</td></tr>
+</table>
+</div>
+
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">Example C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+    char s1[30] = &quot;Hello&quot;;
+    char s2[] = &quot;World&quot;;
+    char s3[30];
+
+    printf(&quot;Length of s1 = %zu\n&quot;, strlen(s1));
+
+    strcpy(s3, s1);
+    printf(&quot;Copied string s3 = %s\n&quot;, s3);
+
+    strcat(s1, s2);
+    printf(&quot;Concatenated s1 = %s\n&quot;, s1);
+
+    if (strcmp(s2, &quot;World&quot;) == 0)
+        printf(&quot;Strings are equal\n&quot;);
+    else
+        printf(&quot;Strings are not equal\n&quot;);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">Sample Output</div>
+<pre class="io-box">Sample Output:
+Length of s1 = 5
+Copied string s3 = Hello
+Concatenated s1 = HelloWorld
+Strings are equal</pre>
+</div></article><article class="q-card" id="u3-q2" data-unit="3">
+
+    <header class="q-header">
+        <span class="q-badge">Q02</span>
+        <h3 class="q-title">Develop a C program to check whether the given string is Palindrome or not.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare character array str[100] and integer variables i, j, len = 0, flag = 0.</li>
+<li><strong>Step 3:</strong> Read a string str from the user.</li>
+<li><strong>Step 4:</strong> Find string length manually by counting characters until &#x27;\0&#x27;.</li>
+<li><strong>Step 5:</strong> Set i = 0 and j = len - 1. Repeat while i &lt; j: if str[i] != str[j], set flag = 1 and break.</li>
+<li><strong>Step 6:</strong> If flag == 0, print &quot;Palindrome&quot;; otherwise print &quot;Not Palindrome&quot;.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    char str[100];
+    int i, j, len = 0, flag = 0;
+
+    printf(&quot;Enter a string: &quot;);
+    scanf(&quot;%s&quot;, str);
+
+    // Find length without strlen()
+    for (i = 0; str[i] != &#x27;\0&#x27;; i++)
+        len++;
+
+    // Compare characters from both ends
+    for (i = 0, j = len - 1; i &lt; j; i++, j--)
+    {
+        if (str[i] != str[j])
+        {
+            flag = 1;
+            break;
+        }
+    }
+
+    if (flag == 0)
+        printf(&quot;%s is a Palindrome\n&quot;, str);
+    else
+        printf(&quot;%s is Not a Palindrome\n&quot;, str);
+
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a string: madam
+
+Sample Output:
+madam is a Palindrome</pre>
+</div></article><article class="q-card" id="u3-q3" data-unit="3">
+
+    <header class="q-header">
+        <span class="q-badge">Q03</span>
+        <h3 class="q-title">Develop a C program to perform Concatenation of two strings without built-in functions.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare character arrays s1[100], s2[50], and integer variables i = 0, j = 0.</li>
+<li><strong>Step 3:</strong> Read first string s1 and second string s2.</li>
+<li><strong>Step 4:</strong> Move index i to the end of s1 using while (s1[i] != &#x27;\0&#x27;) i++.</li>
+<li><strong>Step 5:</strong> Copy each character of s2 into s1 starting at index i using while (s2[j] != &#x27;\0&#x27;).</li>
+<li><strong>Step 6:</strong> Append null character s1[i] = &#x27;\0&#x27; at the end.</li>
+<li><strong>Step 7:</strong> Display the concatenated string s1.</li>
+<li><strong>Step 8:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    char s1[100], s2[50];
+    int i = 0, j = 0;
+
+    printf(&quot;Enter first string: &quot;);
+    scanf(&quot;%s&quot;, s1);
+    printf(&quot;Enter second string: &quot;);
+    scanf(&quot;%s&quot;, s2);
+
+    // Move to end of first string
+    while (s1[i] != &#x27;\0&#x27;)
+        i++;
+
+    // Copy second string to end of first string
+    while (s2[j] != &#x27;\0&#x27;)
+    {
+        s1[i] = s2[j];
+        i++;
+        j++;
+    }
+    s1[i] = &#x27;\0&#x27;;
+
+    printf(&quot;Concatenated string: %s\n&quot;, s1);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter first string: Hello
+Enter second string: World
+
+Sample Output:
+Concatenated string: HelloWorld</pre>
+</div></article><article class="q-card" id="u3-q4" data-unit="3">
+
+    <header class="q-header">
+        <span class="q-badge">Q04</span>
+        <h3 class="q-title">Develop a C program to find the length of a string without built-in functions.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare character array str[100] and integer variables i, len = 0.</li>
+<li><strong>Step 3:</strong> Read a string str from the user.</li>
+<li><strong>Step 4:</strong> Repeat for i = 0 while str[i] != &#x27;\0&#x27;: increment len by 1.</li>
+<li><strong>Step 5:</strong> Display the length len.</li>
+<li><strong>Step 6:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    char str[100];
+    int i, len = 0;
+
+    printf(&quot;Enter a string: &quot;);
+    scanf(&quot;%s&quot;, str);
+
+    for (i = 0; str[i] != &#x27;\0&#x27;; i++)
+    {
+        len++;
+    }
+
+    printf(&quot;Length of string = %d\n&quot;, len);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a string: Programming
+
+Sample Output:
+Length of string = 11</pre>
+</div></article><article class="q-card" id="u3-q5" data-unit="3">
+
+    <header class="q-header">
+        <span class="q-badge">Q05</span>
+        <h3 class="q-title">Develop a C program to find reverse of string without built-in functions.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare character array str[100], char temp, and integer variables i, j, len = 0.</li>
+<li><strong>Step 3:</strong> Read a string str from the user.</li>
+<li><strong>Step 4:</strong> Calculate string length len by counting characters until &#x27;\0&#x27;.</li>
+<li><strong>Step 5:</strong> Set i = 0 and j = len - 1. While i &lt; j, swap str[i] and str[j] using temp.</li>
+<li><strong>Step 6:</strong> Display the reversed string str.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    char str[100], temp;
+    int i, j, len = 0;
+
+    printf(&quot;Enter a string: &quot;);
+    scanf(&quot;%s&quot;, str);
+
+    while (str[len] != &#x27;\0&#x27;)
+        len++;
+
+    for (i = 0, j = len - 1; i &lt; j; i++, j--)
+    {
+        temp = str[i];
+        str[i] = str[j];
+        str[j] = temp;
+    }
+
+    printf(&quot;Reversed string: %s\n&quot;, str);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter a string: HELLO
+
+Sample Output:
+Reversed string: OLLEH</pre>
+</div></article><article class="q-card" id="u3-q6" data-unit="3">
+
+    <header class="q-header">
+        <span class="q-badge">Q06</span>
+        <h3 class="q-title">Develop a C program to convert uppercase of the string to lower case without built-in functions.</h3>
+    </header>
+    <div class="q-body">
+    
+<div class="section-label">01 &bull; Algorithm</div>
+<ol class="algo-box">
+<li><strong>Step 1:</strong> Start.</li>
+<li><strong>Step 2:</strong> Declare character array str[100] and integer variable i.</li>
+<li><strong>Step 3:</strong> Read a string str from the user.</li>
+<li><strong>Step 4:</strong> Traverse each character from i = 0 until str[i] != &#x27;\0&#x27;:</li>
+<li><strong>Step 5:</strong> If str[i] &gt;= &#x27;A&#x27; and str[i] &lt;= &#x27;Z&#x27;, add 32 to its ASCII value (str[i] = str[i] + 32).</li>
+<li><strong>Step 6:</strong> Display the lowercase string str.</li>
+<li><strong>Step 7:</strong> Stop.</li>
+</ol>
+
+        <div class="code-header">
+            <span class="section-label" style="margin:0;">02 &bull; C Program</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+        </div>
+        <pre class="code-box">#include &lt;stdio.h&gt;
+int main()
+{
+    char str[100];
+    int i;
+
+    printf(&quot;Enter an uppercase string: &quot;);
+    scanf(&quot;%s&quot;, str);
+
+    for (i = 0; str[i] != &#x27;\0&#x27;; i++)
+    {
+        if (str[i] &gt;= &#x27;A&#x27; &amp;&amp; str[i] &lt;= &#x27;Z&#x27;)
+        {
+            str[i] = str[i] + 32;
+        }
+    }
+
+    printf(&quot;Lowercase string: %s\n&quot;, str);
+    return 0;
+}</pre>
+        
+<div class="section-label">03 &bull; Sample Input &amp; Output</div>
+<pre class="io-box">Sample Input:
+Enter an uppercase string: COMPUTER
+
+Sample Output:
+Lowercase string: computer</pre>
+</div></article>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <strong>C Programming (PCPS) &mdash; Mid-1 Exam Solutions</strong> &bull; Mobile-Friendly &amp; Print-Ready Edition
+</footer>
+
+<script>
+let activeUnit = 'all';
+
+function setUnitFilter(unit, btn) {
+    activeUnit = unit;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterQuestions();
+}
+
+function filterQuestions() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const sections = document.querySelectorAll('.unit-section');
+
+    sections.forEach(sec => {
+        const secUnit = sec.getAttribute('data-unit-section');
+        if (activeUnit !== 'all' && activeUnit !== secUnit) {
+            sec.classList.add('hidden');
+            return;
+        }
+        sec.classList.remove('hidden');
+
+        let visibleCount = 0;
+        sec.querySelectorAll('.q-card').forEach(card => {
+            const text = card.innerText.toLowerCase();
+            if (!query || text.includes(query)) {
+                card.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        if (visibleCount === 0) {
+            sec.classList.add('hidden');
+        }
+    });
+}
+
+function copyCode(btn) {
+    const pre = btn.parentElement.nextElementSibling;
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = orig, 1500);
+    });
+}
+</script>
+
+</body>
+</html>
